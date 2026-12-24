@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>業績報告システム：動くデモと裏側</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body data-tab="app">
+<header>
+  <h1>業績報告システム <small>動くデモと裏側</small></h1>
+  <div class="actions">
+    <span class="scene"><select id="scene" aria-label="場面" disabled></select><button id="sample" disabled>動かす</button></span>
+    <button id="fill" class="quiet" disabled>値だけ入れる</button>
+    <button id="reset" class="quiet" disabled>最初に戻す</button>
+    <button id="about-open" class="quiet">違う所</button>
+    <a href="presence/">在室管理のデモ</a>
+  </div>
+</header>
+<nav class="tabs" aria-label="表示の切り替え">
+  <button data-to="app">画面</button><button data-to="back">裏側 <span id="badge" hidden>新</span></button>
+</nav>
+<div id="tell" role="status" hidden></div>
+<main>
+  <section id="app" aria-label="本物の画面">
+    <div class="bar"><button id="go-back" title="前の画面" aria-label="前の画面">←</button><button id="home" title="トップ" aria-label="トップ">⌂</button><span id="address"></span></div>
+    <div class="stage">
+      <iframe id="frame" title="業績報告システムの画面"></iframe>
+      <div id="boot" role="status">
+        <p class="boot-title">ブラウザの中でサーバーを起動しています</p>
+        <ol id="boot-steps">
+          <li data-step="runtime">Python を読み込む</li>
+          <li data-step="files">FastAPI などの部品とアプリを広げる</li>
+          <li data-step="app">アプリを起動し、データベースを作る</li>
+        </ol>
+        <p id="boot-note">初回は約 11 MB を読み込みます。</p>
+      </div>
+    </div>
+  </section>
+  <section id="back" aria-label="裏側">
+    <div class="modes" role="group" aria-label="裏側の見せ方"><button data-mode="easy" aria-pressed="true">やさしい</button><button data-mode="code" aria-pressed="false">コード</button></div>
+    <div class="history"><label for="pick">操作</label><select id="pick"></select></div>
+    <div id="detail"><p class="empty">左の画面を操作すると、そのとき裏側で起きたことがここに出ます。</p></div>
+  </section>
+</main>
+<dialog id="code"><div class="dialog-head"><strong id="code-name"></strong><button data-close>閉じる</button></div><pre id="code-body"></pre></dialog>
+<dialog id="tab"><div class="dialog-head"><strong>別に開いた画面</strong><button data-close>閉じる</button></div></dialog>
+<dialog id="about">
+  <div class="dialog-head"><strong>このデモの作り</strong><button data-close>閉じる</button></div>
+  <div class="prose">
+<p>研究室で使っている業績報告システムの、GitHub に公開したコードをそのまま、このブラウザの中で動かしています。入力した内容はどこにも送られず、ページを読み込み直すと消えます。人・業績はすべて架空です。</p>
+<h2>本物と違う所</h2>
+<table>
+  <tr><th></th><th>本物</th><th>このデモ</th></tr>
+  <tr><td>Python</td><td>サーバーの CPython 3.12</td><td>ブラウザの Pyodide（Python 3.14）</td></tr>
+  <tr><td>入力の検査の部品</td><td>pydantic 2.14 系</td><td>pydantic 2.12（ブラウザ用に作られた版）</td></tr>
+  <tr><td>ファイルの置き場</td><td>NAS（SMB）</td><td>ブラウザの中の仮のフォルダ</td></tr>
+  <tr><td>Teams への通知</td><td>送る</td><td>送らず、中身を右に出す</td></tr>
+  <tr><td>同時の処理</td><td>スレッドで並べて動かす</td><td>1つずつ順に動かす</td></tr>
+  <tr><td>毎日のバックアップ・リマインド</td><td>決まった時刻に動く</td><td>動かさない</td></tr>
+  <tr><td>PDF・外部サイトへの問い合わせ・管理画面</td><td>使える</td><td>使えない</td></tr>
+</table>
+<h2>知っている不具合</h2>
+<p>種類「出張のみ」で送ると、登録はされているのに「出せませんでした。同じ出張がすでに登録されています」と出ます。元にしている公開版 V1.1 の不具合です。直した版を公開したら、このデモも替えます。</p>
+
+    <p id="mode"></p>
+    <p><a href="licenses.html#gyoseki" target="_blank" rel="noopener">使っている部品のライセンス</a></p>
+  </div>
+</dialog>
+<script>
+// 部品（shell.js など）そのものを読めなかったとき。黙って止まらない
+function bootFailed(why) { document.getElementById("boot-note").textContent = "起動できませんでした：" + why + "。ページを読み込み直してください。"; }
+</script>
+<script type="module" src="shell.js" onerror="bootFailed('部品を読み込めません')"></script>
+</body>
+</html>

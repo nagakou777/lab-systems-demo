@@ -1,0 +1,15 @@
+{
+ "title": "業績報告システム",
+ "note": "初回は約 11 MB を読み込みます。",
+ "boot": {
+  "runtime": "Python を読み込む",
+  "files": "FastAPI などの部品とアプリを広げる",
+  "app": "アプリを起動し、データベースを作る"
+ },
+ "other": [
+  "presence/",
+  "在室管理のデモ"
+ ],
+ "fill": true,
+ "licenses": "licenses.html#gyoseki"
+}

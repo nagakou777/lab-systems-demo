@@ -1,0 +1,14 @@
+{
+ "title": "在室管理システム",
+ "note": "初回は約 1 MB を読み込みます。",
+ "boot": {
+  "runtime": "アプリと部品を読み込む",
+  "app": "アプリを起動し、データベースを作る"
+ },
+ "other": [
+  "../",
+  "業績報告のデモ"
+ ],
+ "fill": false,
+ "licenses": "../licenses.html#presence"
+}

@@ -1,0 +1,4 @@
+dist/
+__pycache__/
+# 一番上の .gitignore の「gyoseki/」（別のリポジトリ）に当たらないようにする
+!/apps/gyoseki/
